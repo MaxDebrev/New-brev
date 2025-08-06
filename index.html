@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Will You Marry Me?</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      color: #333;
+    }
+    .container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 90%;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: #e60073;
+    }
+    p {
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+    button {
+      background: #e60073;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #cc005f;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Page 1: Romantic Message -->
+    <div id="page1">
+      <h1>My Love ❤️</h1>
+      <p>
+        From the moment I met you, my life has been filled with laughter, joy, 
+        and endless love. You’re my best friend, my biggest blessing, and the one 
+        I want to spend forever with.
+      </p>
+      <button onclick="nextPage()">Next ➡️</button>
+    </div>
+
+    <!-- Page 2: The Proposal -->
+    <div id="page2" class="hidden">
+      <h1>💍 Will You Marry Me? 💍</h1>
+      <button onclick="answer('Yes')">Yes ✅</button>
+      <button onclick="answer('No')">No ❌</button>
+    </div>
+
+    <!-- Page 3: Response -->
+    <div id="page3" class="hidden">
+      <h1 id="response"></h1>
+    </div>
+  </div>
+
+  <script>
+    function nextPage() {
+      document.getElementById('page1').classList.add('hidden');
+      document.getElementById('page2').classList.remove('hidden');
+    }
+    function answer(choice) {
+      document.getElementById('page2').classList.add('hidden');
+      document.getElementById('page3').classList.remove('hidden');
+      if(choice === 'Yes') {
+        document.getElementById('response').innerText = 
+          "You said YES! 💖 I can’t wait to spend forever with you!";
+      } else {
+        document.getElementById('response').innerText = 
+          "😢 I’ll always love you, no matter your answer.";
+      }
+    }
+  </script>
+</body>
+</html>
